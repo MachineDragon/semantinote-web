@@ -142,7 +142,9 @@
   // If that file exists, swap in an autoplaying, muted, looping clip; if it's
   // not there yet, the screenshot simply stays. So dropping the .mp4 files in
   // later upgrades the site to real recordings with no code change.
-  document.querySelectorAll("img.shot[data-clip]").forEach(function (img) {
+  // Clips only start downloading when their screenshot scrolls near the screen,
+  // so they don't slow down the first page load.
+  var upgradeShot = function (img) {
     var src = img.getAttribute("data-clip");
     if (!src) { return; }
     var v = document.createElement("video");
@@ -154,7 +156,18 @@
     });
     // On error (no clip yet) do nothing — the screenshot remains.
     v.src = src;
-  });
+  };
+  var shotImgs = document.querySelectorAll("img.shot[data-clip]");
+  if ("IntersectionObserver" in window) {
+    var shotIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { shotIO.unobserve(en.target); upgradeShot(en.target); }
+      });
+    }, { rootMargin: "400px 0px" });
+    shotImgs.forEach(function (img) { shotIO.observe(img); });
+  } else {
+    shotImgs.forEach(upgradeShot);
+  }
 
   /* ---------------- "See it in action" showcase ---------------- */
   // A reel of real recordings. It auto-plays the moment it scrolls into view,
@@ -182,8 +195,12 @@
     var playCurrent = function () {
       clearTimer();
       var v = vidOf(idx);
-      if (v) { try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); timer = setTimeout(next, SAFETY_MS); }
+      if (v) { v.preload = "auto"; try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); timer = setTimeout(next, SAFETY_MS); }
       else { timer = setTimeout(next, IMG_MS); }
+      // Only the first clip loads with the page (preload="none" on the rest, for a fast page);
+      // warm up the NEXT clip while this one plays so the switch stays smooth.
+      var nv = vidOf((idx + 1) % slides.length);
+      if (nv && nv.preload !== "auto") { nv.preload = "auto"; try { nv.load(); } catch (e) {} }
     };
     var go = function (i) {
       idx = (i + slides.length) % slides.length;
