@@ -24,6 +24,7 @@
 
 ## Comparisons
 
+- [Compare SemantiNote side by side](https://semantinote.com/compare): Pick any app below and see the comparison table
 - [SemantiNote vs Notion AI](https://semantinote.com/semantinote-vs-notion-ai): Local, private AI and a one-time price vs a cloud workspace with an AI subscription
 - [SemantiNote vs Obsidian](https://semantinote.com/semantinote-vs-obsidian): Both store notes locally; SemantiNote has built-in AI and meeting transcription with no plugins to set up
 - [SemantiNote vs Otter.ai](https://semantinote.com/semantinote-vs-otter): Meeting transcription on your device vs in the cloud, plus a full notebook
