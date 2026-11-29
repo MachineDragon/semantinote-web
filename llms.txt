@@ -1,0 +1,35 @@
+# SemantiNote
+
+> SemantiNote is a private AI notes app for Mac, Windows, iPhone and iPad. Its AI runs on your own device: it searches your notes by meaning, answers questions from your notes with citations, records and transcribes meetings and lectures, and summarizes long notes and PDFs. Nothing is sent to the cloud and it works offline. The core notebook is free forever; the AI features are free for 14 days, then a one-time $9.99 product key (no subscription).
+
+## Key facts
+
+- **Platforms:** macOS 12+ (Apple Silicon and Intel), Windows 10 and 11 (64-bit), iPhone and iPad (iOS 26+, on the App Store).
+- **Price:** Free download. Free forever: notebook, dictation, keyword search, PDF signing and form filling, calendar and reminders, encrypted Secret Safe. AI features (chat, summaries, search by meaning, meeting and lecture recording) are free for 14 days, then a one-time $9.99. No subscription. 100% money-back guarantee.
+- **Privacy:** The AI runs on your computer using open-source models (for example Qwen for chat and Nomic Embed for search by meaning). Notes, recordings and passwords stay on your device and are never used to train AI. No account is required. Notes are ordinary files you can back up or move.
+- **Offline:** Needs the internet only once, to download the AI model during setup. Optional web search is off by default.
+- **Meeting recording:** Records Teams, Zoom, Slack, Discord or any call by mixing your microphone with your computer's audio, so it hears both sides. Transcription runs on your device. No bot joins the meeting.
+- **iPhone/iPad:** On-device AI uses Apple Intelligence (iPhone 15 Pro or newer, or a supported iPad). Bought separately from the desktop app.
+- **Requirements (desktop):** About 8 GB RAM recommended for the AI, plus a few GB of disk space for the model you choose.
+- **Support:** semantinotesupport@gmail.com
+
+## Main pages
+
+- [Home](https://semantinote.com/): Overview, pricing and quick answers
+- [All features](https://semantinote.com/features): Semantic search, chat with your notes, Quick Ask, Second Brain memory, summaries, web search, dictation, meeting capture, code review, diagrams, Secret Safe, PDF signing, calendar and reminders
+- [Download](https://semantinote.com/download): Mac and Windows installers, system requirements, product key purchase
+- [Help and FAQ](https://semantinote.com/help): Setup, product keys, install warnings, storage and uninstalling
+- [About](https://semantinote.com/about): What "semantic" notes mean and why the AI runs locally
+- [Episodes](https://semantinote.com/episodes): Short videos of each feature in use
+
+## Comparisons
+
+- [SemantiNote vs Notion AI](https://semantinote.com/semantinote-vs-notion-ai): Local, private AI and a one-time price vs a cloud workspace with an AI subscription
+- [SemantiNote vs Obsidian](https://semantinote.com/semantinote-vs-obsidian): Both store notes locally; SemantiNote has built-in AI and meeting transcription with no plugins to set up
+- [SemantiNote vs Otter.ai](https://semantinote.com/semantinote-vs-otter): Meeting transcription on your device vs in the cloud, plus a full notebook
+
+## Policies
+
+- [Privacy Policy](https://semantinote.com/privacy)
+- [Terms of Service](https://semantinote.com/terms)
+- [Refund Policy](https://semantinote.com/refund)
