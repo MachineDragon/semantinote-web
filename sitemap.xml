@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://semantinote.com/features</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://semantinote.com/download</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://semantinote.com/episodes</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <video:video>
       <video:thumbnail_loc>https://semantinote.com/assets/episodes/c1-paper-mountain.jpg</video:thumbnail_loc>
       <video:title>The Paper Mountain — SemantiNote episode 1</video:title>
@@ -133,8 +133,32 @@
     <lastmod>2026-11-29</lastmod>
   </url>
   <url>
+    <loc>https://semantinote.com/semantinote-vs-granola</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://semantinote.com/semantinote-vs-evernote</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://semantinote.com/semantinote-vs-apple-notes</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://semantinote.com/ai-lecture-transcription</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://semantinote.com/offline-meeting-transcription</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://semantinote.com/private-notes-for-confidential-work</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
     <loc>https://semantinote.com/about</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://semantinote.com/help</loc>
@@ -142,15 +166,15 @@
   </url>
   <url>
     <loc>https://semantinote.com/privacy</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://semantinote.com/terms</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://semantinote.com/refund</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://semantinote.com/stock-analyzer/</loc>
@@ -182,7 +206,7 @@
   </url>
   <url>
     <loc>https://semantinote.com/demyr/privacy</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://semantinote.com/aicelebrity/</loc>
@@ -190,6 +214,6 @@
   </url>
   <url>
     <loc>https://semantinote.com/aicelebrity/privacy</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 </urlset>

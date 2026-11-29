@@ -27,6 +27,15 @@
 - [SemantiNote vs Notion AI](https://semantinote.com/semantinote-vs-notion-ai): Local, private AI and a one-time price vs a cloud workspace with an AI subscription
 - [SemantiNote vs Obsidian](https://semantinote.com/semantinote-vs-obsidian): Both store notes locally; SemantiNote has built-in AI and meeting transcription with no plugins to set up
 - [SemantiNote vs Otter.ai](https://semantinote.com/semantinote-vs-otter): Meeting transcription on your device vs in the cloud, plus a full notebook
+- [SemantiNote vs Granola](https://semantinote.com/semantinote-vs-granola): Both take meeting notes with no bot; SemantiNote transcribes on your computer and works offline
+- [SemantiNote vs Evernote](https://semantinote.com/semantinote-vs-evernote): Private local notes with built-in AI and a one-time price vs a cloud notes subscription
+- [SemantiNote vs Apple Notes](https://semantinote.com/semantinote-vs-apple-notes): Adds search by meaning, chat with your notes, call transcription and Windows support
+
+## Use cases
+
+- [AI lecture transcription for students](https://semantinote.com/ai-lecture-transcription): Record lectures, transcribe on your laptop or iPhone offline, summarize and study by asking questions
+- [Offline meeting transcription](https://semantinote.com/offline-meeting-transcription): Record Zoom, Teams or Google Meet with no bot, transcribed on your computer, no minute limits
+- [Private AI notes for confidential work](https://semantinote.com/private-notes-for-confidential-work): For therapists, lawyers and consultants: AI on your notes without uploading them; password-locked notes
 
 ## Policies
 
