@@ -21,6 +21,7 @@
     .a-small { max-width: 64ch; margin: 22px auto 0; color: var(--dim); font-size: 13px; line-height: 1.55; }
     .a-small a { color: var(--muted); text-decoration: underline; }
     .a-hero .dl-cards { margin-top: 30px; }
+    .a-hero #osHint { margin-top: 26px; color: var(--dim); font-size: 14px; }
     .a-free-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 22px; color: var(--muted); font-size: 14px; }
     .a-free-row span { display: inline-flex; align-items: center; gap: 7px; }
     .a-free-row svg { width: 16px; height: 16px; color: #4ecb8d; }
@@ -203,6 +204,9 @@
       <img class="a-icon reveal" src="/vibecoder/icon.png" alt="SemantiNote VibeCoder app icon" width="140" height="140" />
       <h1 class="reveal"><span class="a-brand">SemantiNote</span><span class="a-grad">VibeCoder</span><span class="free-tag">Free</span></h1>
       <p class="lead reveal">Build websites, apps and software by chatting with an AI — powered by open-source AI models on your own computer. <strong>No token costs. No AI bill.</strong></p>
+
+      <!-- OS-detecting recommendation is filled by main.js -->
+      <p class="reveal" id="osHint"></p>
 
       <div class="dl-cards reveal">
         <div class="dl-card recommended" id="macCard">
@@ -787,6 +791,9 @@
       }
       tabs.forEach(function (t) { t.addEventListener("click", function () { showOnly(t.getAttribute("data-os-tab")); }); });
 
+      // Browsers can't tell an Intel Mac from an Apple Silicon one, so say it on the Mac hint.
+      var hint = document.getElementById("osHint");
+      if (hint && /^Looks like you're on a Mac/.test(hint.textContent)) { hint.textContent += " It needs a Mac with Apple Silicon (M1 or newer)."; }
       var ua = navigator.userAgent || "";
       var isWin = /Win/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "") || /Windows/i.test(ua);
       showOnly(isWin ? "win" : "mac");
