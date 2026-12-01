@@ -38,6 +38,12 @@
 - [Offline meeting transcription](https://semantinote.com/offline-meeting-transcription): Record Zoom, Teams or Google Meet with no bot, transcribed on your computer, no minute limits
 - [Private AI notes for confidential work](https://semantinote.com/private-notes-for-confidential-work): For therapists, lawyers and consultants: AI on your notes without uploading them; password-locked notes
 
+## Other SemantiNote software
+
+- [SemantiNote VibeCoder](https://semantinote.com/vibecoder/): Free AI coding app for Mac (Apple Silicon) and Windows. It runs open-source large language models (you pick: Qwen, Llama, DeepSeek, Gemma and more) on your own computer, so there are no token costs and no AI bill. Includes an AI coding agent that edits and runs code with Keep/Undo review, 14 starter templates (website, React, full-stack, Expo phone app, SwiftUI iPhone app, Electron desktop app, FastAPI, Chrome extension, browser game, Python script and CLI, data analysis, Discord bot, local AI app), live preview, terminal, and step-by-step Publish guides for websites (GitHub + Cloudflare + own domain), iPhone apps (TestFlight + App Store) and desktop software (GitHub releases + auto-updates). No account.
+- [SemantiNote Agents Studio](https://semantinote.com/agents-studio/): Free Mac and Windows app to build AI agents and teams of agents with open-source models on your computer
+- [SemantiNote Stock Analyzer](https://semantinote.com/stock-analyzer/): AI stock research for Mac and Windows
+
 ## Policies
 
 - [Privacy Policy](https://semantinote.com/privacy)

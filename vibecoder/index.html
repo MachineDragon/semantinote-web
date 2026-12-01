@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SemantiNote VibeCoder — Free AI coding app with no token costs | Mac &amp; Windows</title>
+  <link rel="canonical" href="https://semantinote.com/vibecoder/" />
+  <meta name="description" content="SemantiNote VibeCoder is a free AI coding app for Mac and Windows. It runs open-source AI models on your own computer, so there are no token costs. Start from 14 templates and follow step-by-step guides to build and publish websites, iPhone apps and desktop software." />
+  <link rel="icon" type="image/png" href="/vibecoder/icon.png" />
+  <link rel="apple-touch-icon" href="/vibecoder/icon.png" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261115a" />
+  <style>
+    /* ---------- VibeCoder page (page-specific; builds on style.css) ---------- */
+    .a-hero { text-align: center; padding: clamp(56px, 8vw, 100px) 0 clamp(56px, 8vw, 96px); }
+    .a-icon { width: clamp(104px, 14vw, 140px); height: auto; margin: 0 auto 10px; border-radius: 22%; filter: drop-shadow(0 18px 40px rgba(92, 120, 240, 0.34)); }
+    .a-hero h1 { font-size: clamp(44px, 7.4vw, 84px); line-height: 1.04; margin: 0 auto 18px; }
+    .a-hero h1 .free-tag { font-size: 15px; transform: translateY(-14px); }
+    .a-brand { display: block; font-size: 0.4em; font-weight: 600; letter-spacing: 0.02em; color: #b9c4f7; margin-bottom: 0.1em; }
+    .a-grad { background: linear-gradient(135deg, #8fb4ff 0%, #6f7cf6 45%, #b57cf2 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .a-hero .lead { max-width: 54ch; margin: 0 auto; }
+    .a-small { max-width: 64ch; margin: 22px auto 0; color: var(--dim); font-size: 13px; line-height: 1.55; }
+    .a-small a { color: var(--muted); text-decoration: underline; }
+    .a-hero .dl-cards { margin-top: 30px; }
+    .a-free-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 22px; color: var(--muted); font-size: 14px; }
+    .a-free-row span { display: inline-flex; align-items: center; gap: 7px; }
+    .a-free-row svg { width: 16px; height: 16px; color: #4ecb8d; }
+
+    /* The problem: token costs vs. free local models */
+    .vc-cost { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 980px; margin: 0 auto; }
+    .vc-cost-card { background: var(--card); border-radius: 26px; padding: clamp(24px, 3.4vw, 36px); text-align: left; }
+    .vc-cost-card h3 { font-size: 21px; margin: 10px 0 14px; }
+    .vc-cost-card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .vc-cost-card li { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .vc-cost-card li svg { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 2px; }
+    .vc-cost-card li strong { color: var(--text); }
+    .vc-tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+    .vc-bad .vc-tag { background: rgba(255, 99, 99, .14); color: #ff8a8a; }
+    .vc-bad li svg { color: #ff8a8a; }
+    .vc-good { background: linear-gradient(160deg, rgba(111,124,246,.20), rgba(181,124,242,.10)), var(--card); border: 1px solid rgba(143,180,255,.30); }
+    .vc-good .vc-tag { background: rgba(78, 203, 141, .16); color: #4ecb8d; }
+    .vc-good li svg { color: #4ecb8d; }
+    .vc-meter { max-width: 980px; margin: 22px auto 0; text-align: center; color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .vc-meter strong { color: var(--text); }
+    .vc-zero { font-size: clamp(54px, 8vw, 88px); font-weight: 800; line-height: 1; letter-spacing: -.03em; margin: 6px 0 2px; background: linear-gradient(135deg, #8fb4ff, #b57cf2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* Templates */
+    .vc-tpls { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 1040px; margin: 0 auto; }
+    .vc-tpls .vc-tpl { flex: 0 1 calc((100% - 36px) / 4); min-width: 210px; }
+    .vc-tpl { display: flex; gap: 12px; align-items: center; background: var(--card); border-radius: 16px; padding: 14px 16px; text-align: left; }
+    .vc-tpl .e { font-size: 22px; line-height: 1; flex: 0 0 auto; }
+    .vc-tpl strong { display: block; font-size: 14.5px; color: var(--text); }
+    .vc-tpl small { display: block; font-size: 12.5px; color: var(--dim); margin-top: 2px; }
+    .vc-note { text-align: center; color: var(--dim); font-size: 13.5px; margin: 18px auto 0; max-width: 70ch; }
+
+    /* Build -> publish guides */
+    .vc-flow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 0 auto 30px; }
+    .vc-flow span { padding: 8px 16px; border-radius: 999px; background: rgba(111,124,246,.14); color: #c9d2ff; font-weight: 600; font-size: 14px; }
+    .vc-flow i { color: var(--dim); font-style: normal; }
+    .vc-guides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1040px; margin: 0 auto; }
+    .vc-guide { background: var(--card); border-radius: 24px; padding: 28px 24px; text-align: left; }
+    .vc-guide h3 { font-size: 20px; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
+    .vc-guide h3 .e { font-size: 24px; }
+    .vc-guide > p { color: var(--muted); font-size: 14.5px; margin: 0 0 16px; line-height: 1.5; }
+    .vc-guide ol { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .vc-guide li { counter-increment: s; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--text); line-height: 1.45; }
+    .vc-guide li::before { content: counter(s); flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--pill); color: #fff; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .vc-guide .ai { display: inline-block; margin-top: 16px; font-size: 13px; font-weight: 600; color: #c9d2ff; background: rgba(111,124,246,.16); border-radius: 10px; padding: 7px 12px; }
+    .vc-guide-foot { text-align: center; color: var(--muted); font-size: 15px; margin: 26px auto 0; max-width: 64ch; line-height: 1.6; }
+
+    .a-grid { grid-template-columns: repeat(3, 1fr); }
+    .a-steps { grid-template-columns: repeat(3, 1fr); max-width: 980px; margin: 0 auto; }
+    .a-steps .step { background: var(--card); border: none; border-radius: 24px; padding: 30px 26px; }
+    .a-req { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 860px; margin: 0 auto; }
+    .a-req .dl-req { margin: 0; text-align: left; }
+
+    /* Install help — same visuals as /download */
+    .dlg-bg{fill:#f4f5f7}.dlg-card{fill:#ffffff}
+    .dlg-title{fill:#1d1d1f;font-family:-apple-system,Segoe UI,system-ui,sans-serif;font-weight:700}
+    .dlg-text{fill:#6b7078;font-family:-apple-system,Segoe UI,system-ui,sans-serif}
+    .dlg-link{fill:#0067c5;font-family:Segoe UI,system-ui,sans-serif}
+    .dlg-btn{fill:#e7e8ea}.dlg-btn-blue{fill:#0067c5}.dlg-btn-txt{fill:#1d1d1f;font-family:-apple-system,Segoe UI,system-ui,sans-serif}
+    .dlg-btn-txt-w{fill:#ffffff;font-family:-apple-system,Segoe UI,system-ui,sans-serif}
+    .hl{fill:none;stroke:#ff3b30;stroke-width:3}
+    .hl-arrow{stroke:#ff3b30;stroke-width:3;fill:none;stroke-linecap:round}
+    .dl-started{max-width:640px;margin:34px auto 0;text-align:center;animation:dlpop .3s ease}
+    .dl-started[hidden]{display:none}
+    @keyframes dlpop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .dl-started-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(46,204,113,.16);color:#2ecc71;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:5px 12px;border-radius:20px}
+    .dl-started-badge svg{width:15px;height:15px}
+    .dl-started h2{font-size:clamp(24px,3.4vw,34px);margin:14px 0 8px;color:var(--text)}
+    .dl-started>p{color:var(--muted);font-size:14.5px;margin:0 auto;max-width:52ch}
+    .dl-started>p a{color:var(--accent);text-decoration:underline}
+    .dl-inst{max-width:900px;margin:0 auto;text-align:center}
+    .inst-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card);margin:0 auto 30px}
+    .inst-tabs button{font:inherit;font-size:14px;color:var(--muted);background:none;border:0;border-radius:999px;padding:7px 18px;cursor:pointer}
+    .inst-tabs button[aria-selected="true"]{background:var(--pill);color:#fff}
+    .inst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:0 auto}
+    .inst-grid[hidden]{display:none}
+    .inst-step{text-align:center}
+    .inst-num{width:44px;height:44px;border-radius:50%;background:var(--pill);color:#fff;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+    .inst-shot{background:var(--bg-3);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:center;min-height:150px}
+    .inst-shot svg{width:100%;max-width:320px;height:auto;border-radius:8px}
+    .inst-cap{color:var(--muted);font-size:15px;margin:16px auto 0;max-width:30ch;line-height:1.5}
+    .inst-cap strong{color:var(--text)}
+    .inst-safe{color:var(--dim);font-size:13px;margin:30px auto 0;max-width:60ch;line-height:1.6}
+    .inst-safe[hidden]{display:none}
+
+    @media (max-width: 940px) {
+      .a-grid, .vc-guides { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .a-grid, .a-steps, .a-req, .inst-grid, .vc-cost, .vc-guides { grid-template-columns: 1fr; }
+      .inst-grid { gap: 34px; }
+      .a-hero h1 .free-tag { transform: translateY(-8px); }
+      .inst-cap strong { overflow-wrap: anywhere; }
+    }
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SemantiNote" />
+  <meta property="og:title" content="SemantiNote VibeCoder — Free AI coding app with no token costs" />
+  <meta property="og:description" content="A free AI coding app for Mac and Windows that runs open-source AI models on your own computer — no token costs. Templates plus step-by-step guides to build and publish websites, iPhone apps and desktop software." />
+  <meta property="og:url" content="https://semantinote.com/vibecoder/" />
+  <meta property="og:image" content="https://semantinote.com/vibecoder/icon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="SemantiNote VibeCoder — Free AI coding app with no token costs" />
+  <meta name="twitter:description" content="A free AI coding app for Mac and Windows that runs open-source AI models on your own computer — no token costs. Templates plus step-by-step guides to build and publish websites, iPhone apps and desktop software." />
+  <meta name="twitter:image" content="https://semantinote.com/vibecoder/icon.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SemantiNote VibeCoder",
+  "alternateName": "VibeCoder",
+  "description": "SemantiNote VibeCoder is a free AI coding app for Mac and Windows. It runs open-source AI models on your own computer, so there are no token costs. Start from 14 templates and follow step-by-step guides to build and publish websites, iPhone apps and desktop software.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS (Apple Silicon), Windows 10, Windows 11",
+  "softwareVersion": "0.1.0",
+  "url": "https://semantinote.com/vibecoder/",
+  "downloadUrl": "https://semantinote.com/vibecoder/#download",
+  "image": "https://semantinote.com/vibecoder/icon.png",
+  "featureList": "AI coding agent that reads, edits and runs code; open-source AI models running locally with no token costs; 14 starter templates; step-by-step guides to publish websites, iPhone apps and desktop software; live preview; built-in terminal; Tab autocomplete; inline edit; Keep/Undo review of every AI change",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SemantiNote",
+    "url": "https://semantinote.com/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is VibeCoder really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. VibeCoder is free, with no account and no card. The AI runs on your own computer using open-source models, so there are no per-token charges and no monthly AI credits to run out." } },
+    { "@type": "Question", "name": "How can AI coding be free with no token costs?", "acceptedAnswer": { "@type": "Answer", "text": "Cloud AI coding tools send every request to a paid model and charge for the tokens it reads and writes. VibeCoder instead runs open-source large language models of your choice on your own computer with a built-in AI engine. Your computer does the work, so there is nothing to bill." } },
+    { "@type": "Question", "name": "Are local open-source models as good as the big cloud models?", "acceptedAnswer": { "@type": "Answer", "text": "Not always. Small local models are slower and can struggle with very large or complicated projects, which is why VibeCoder works in small checked steps and lets you review every change. If you want a bigger model, you can add your own Ollama API key to use Ollama Cloud models." } },
+    { "@type": "Question", "name": "Can I publish what I build?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Publish page has step-by-step guides to put a website online with its own domain, ship an iPhone app through TestFlight to the App Store, and release desktop software with downloads and automatic updates. VibeCoder never publishes anything for you; you stay in control of every step." } }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="/" class="brand"><img src="/assets/img/logo.svg" alt="" />SemantiNote</a>
+      <nav class="nav-links">
+        <a href="/#features">Features</a>
+        <a href="/episodes">Episodes</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/about">About</a>
+        <a href="/help">Help &amp; Contact</a>
+        <div class="nav-drop">
+          <button class="nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false">Other Software<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu">
+            <a href="/demyr/" class="nav-drop-item"><img src="/demyr/icon.png" alt="" width="36" height="36" /><span><strong>Demyr</strong><small>AI fitness coach &amp; health tracker for iPhone</small></span></a>
+            <a href="/aicelebrity/" class="nav-drop-item"><img src="/aicelebrity/icon.png" alt="" width="36" height="36" /><span><strong>AI Celebrity</strong><small>Chat &amp; talk with AI celebrity characters on iPhone</small></span></a>
+            <a href="/stock-analyzer/" class="nav-drop-item"><img src="/stock-analyzer/icon.png" alt="" width="36" height="36" /><span><strong>SemantiNote Stock Analyzer</strong><small>AI stock research for Mac &amp; Windows</small></span></a>
+            <a href="/agents-studio/" class="nav-drop-item"><img src="/agents-studio/icon.png" alt="" width="36" height="36" /><span><strong>SemantiNote Agents Studio</strong><small>Build AI agents &amp; teams on Mac &amp; Windows</small></span></a>
+            <a href="/vibecoder/" class="nav-drop-item"><img src="/vibecoder/icon.png" alt="" width="36" height="36" /><span><strong>SemantiNote VibeCoder</strong><small>Free AI coding app — no token costs</small></span></a>
+          </div>
+        </div>
+      </nav>
+      <div class="nav-cta">
+        <a href="#download" class="btn btn-primary" data-track="vibecoder_cta_nav">Get VibeCoder</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== HERO + DOWNLOAD ===================== -->
+  <section class="a-hero" id="download">
+    <div class="wrap">
+      <img class="a-icon reveal" src="/vibecoder/icon.png" alt="SemantiNote VibeCoder app icon" width="140" height="140" />
+      <h1 class="reveal"><span class="a-brand">SemantiNote</span><span class="a-grad">VibeCoder</span><span class="free-tag">Free</span></h1>
+      <p class="lead reveal">Build websites, apps and software by chatting with an AI — powered by open-source AI models on your own computer. <strong>No token costs. No AI bill.</strong></p>
+
+      <div class="dl-cards reveal">
+        <div class="dl-card recommended" id="macCard">
+          <span class="dl-badge" id="macBadge" hidden>Detected</span>
+          <svg class="dl-os" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.36 12.68c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.29 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.65zM14.13 5.62c.64-.78 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.1 1.78-.96 2.83 1.02.08 2.07-.52 2.7-1.29z"/></svg>
+          <h3>macOS</h3>
+          <p class="dl-sub">Apple Silicon (M1 or newer) · macOS 12+</p>
+          <a class="btn btn-primary" href="https://github.com/MachineDragon/vibecoder-releases/releases/latest/download/VibeCoder-mac.dmg" data-track="vibecoder_download_mac">Download for Mac</a>
+          <p class="dl-soon">Signed and notarized by Apple. Not for Intel Macs.</p>
+        </div>
+
+        <div class="dl-card" id="winCard">
+          <span class="dl-badge" id="winBadge" hidden>Detected</span>
+          <svg class="dl-os" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.1 10.5 4v7.5H3zM11.5 3.9 21 2.5v9H11.5zM3 12.5h7.5V20L3 18.9zM11.5 12.5H21v9l-9.5-1.4z"/></svg>
+          <h3>Windows</h3>
+          <p class="dl-sub">64-bit · Windows 10 &amp; 11</p>
+          <a class="btn btn-primary" href="https://github.com/MachineDragon/vibecoder-releases/releases/latest/download/VibeCoder-win.exe" data-track="vibecoder_download_win">Download for Windows</a>
+          <p class="dl-soon">While the app is new, Windows may ask once — click <strong>More info → Run anyway</strong> (<a href="#install" style="text-decoration:underline;">see steps</a>).</p>
+        </div>
+      </div>
+
+      <!-- Revealed by the script below after a download click -->
+      <div class="dl-started" id="dlStarted" hidden aria-live="polite">
+        <span class="dl-started-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          Download started
+        </span>
+        <h2>Thanks for downloading VibeCoder!</h2>
+        <p>Your download should begin automatically. If it didn’t start, <a id="dlManual" href="https://github.com/MachineDragon/vibecoder-releases/releases/latest/download/VibeCoder-mac.dmg">download VibeCoder manually</a>. The install steps are <a href="#install">just below</a>.</p>
+      </div>
+
+      <div class="a-free-row reveal">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free beta</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>$0 per token, unlimited use</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No account, no card</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>AI runs on your computer</span>
+      </div>
+
+      <p class="a-small reveal">VibeCoder’s AI can edit files and run commands in your project — you review every change and risky commands always ask first. AI output can be wrong. <a href="#faq">Read the FAQ</a>.</p>
+    </div>
+  </section>
+
+  <!-- ===================== THE PROBLEM ===================== -->
+  <section id="problem" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The problem</span>
+        <h2 class="section-title">AI coding is amazing.<br />The token bill isn’t.</h2>
+        <p class="lead">Most AI coding tools send every request to a paid cloud model and charge for every token it reads and writes. An AI agent reads your files, tries, checks and tries again — and every one of those steps costs money.</p>
+      </div>
+      <div class="vc-cost reveal">
+        <div class="vc-cost-card vc-bad">
+          <span class="vc-tag">Cloud AI coding</span>
+          <h3>Pay per token, every time</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span><strong>Monthly subscriptions plus usage fees</strong> — the bigger your project, the more tokens each request uses.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span><strong>Credits run out</strong> mid-project, and you’re stuck waiting or paying for more.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span><strong>Agent loops burn tokens</strong> — one “fix this bug” can be dozens of paid model calls.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span><strong>Your code is sent to someone else’s servers</strong> with every request.</span></li>
+          </ul>
+        </div>
+        <div class="vc-cost-card vc-good">
+          <span class="vc-tag">VibeCoder</span>
+          <h3>Open-source AI on your computer</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Open-source large language models</strong> — Qwen, Llama, DeepSeek, Gemma and more, you pick — run right on your Mac or PC with a built-in AI engine.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>No tokens to pay for.</strong> Your computer does the work, so there’s nothing to bill.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Use it as much as you like</strong> — no credits, no limits, no surprise bill.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Your code stays on your computer.</strong> No account, no tracking.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="vc-meter reveal">
+        <div class="vc-zero">$0</div>
+        <p>what VibeCoder charges per token — and per month. <strong>It’s free.</strong><br />Want a bigger model now and then? Add your own Ollama API key for Ollama Cloud models — entirely optional.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TEMPLATES ===================== -->
+  <section id="templates" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Start from a template</span>
+        <h2 class="section-title">Pick what you want to build.</h2>
+        <p class="lead">14 ready-to-run starter projects. Choose one, describe your idea in plain words, and the AI builds it out with you.</p>
+      </div>
+      <div class="vc-tpls reveal">
+        <div class="vc-tpl"><span class="e" aria-hidden="true">🌐</span><span><strong>Website</strong><small>Static HTML, CSS &amp; JS site</small></span></div>
+        <div class="vc-tpl"><span class="e" aria-hidden="true">⚛️</span><span><strong>React web app</strong><small>Vite + React + TypeScript</small></span></div>
+        <div class="vc-tpl"><span class="e" aria-hidden="true">🧩</span><span><strong>Full-stack app</strong><small>Front end + API + database</small></span></div>
+        <div class="vc-tpl"><span class="e" aria-hidden="true">📱</span><span><strong>Phone app</strong><small>Expo — iPhone &amp; Android</small></span></div>
+        <div class="vc-tpl"><span class="e" aria-hidden="true">🍎</span><span><strong>Native iPhone app</strong><small>SwiftUI (needs a Mac + Xcode)</small></span></div>
+        <div class="vc-tpl"><span class="e" aria-hidden="true">🖥️</span><span><strong>Desktop app</strong><small>Electron — Mac &amp; Windows</small></span></div>
+        <div class="vc-tpl"><span class="e" aria-hidden="true">⚡</span><span><strong>Web API</strong><small>Python FastAPI back end</small></span></div>
+        <div class="vc-tpl"><span class="e" aria-hidden="true">🧭</span><span><strong>Chrome extension</strong><small>Add features to the browser</small></span></div>
+        <div class="vc-tpl"><span class="e" aria-hidden="true">🎮</span><span><strong>Browser game</strong><small>Play it right in the preview</small></span></div>
+        <div class="vc-tpl"><span class="e" aria-hidden="true">🐍</span><span><strong>Python script</strong><small>Automate a task</small></span></div>
+        <div class="vc-tpl"><span class="e" aria-hidden="true">⌨️</span><span><strong>Command-line tool</strong><small>Python CLI</small></span></div>
+        <div class="vc-tpl"><span class="e" aria-hidden="true">📊</span><span><strong>Data analysis</strong><small>Charts &amp; reports from your data</small></span></div>
+        <div class="vc-tpl"><span class="e" aria-hidden="true">🤖</span><span><strong>Discord bot</strong><small>Commands &amp; replies for your server</small></span></div>
+        <div class="vc-tpl"><span class="e" aria-hidden="true">🧠</span><span><strong>Local AI app</strong><small>Your own app on open-source AI</small></span></div>
+      </div>
+      <p class="vc-note reveal">Or open any folder you already have — VibeCoder works with your existing projects too.</p>
+    </div>
+  </section>
+
+  <!-- ===================== BUILD -> PUBLISH ===================== -->
+  <section id="publish" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Guided from idea to launch</span>
+        <h2 class="section-title">It shows you how to publish, step by step.</h2>
+        <p class="lead">Building it is half the job. VibeCoder’s <strong>Publish</strong> page walks you through putting your project in front of real people — with plain-language steps you tick off as you go.</p>
+      </div>
+      <div class="vc-flow reveal" aria-label="Pick a template, describe it, build and test, publish">
+        <span>Pick a template</span><i>→</i><span>Describe your idea</span><i>→</i><span>Build &amp; test with ▶ Run</span><i>→</i><span>Publish</span>
+      </div>
+      <div class="vc-guides reveal">
+        <div class="vc-guide">
+          <h3><span class="e" aria-hidden="true">🌐</span>A website</h3>
+          <p>Live on the internet with your own domain — and it updates every time you save a change.</p>
+          <ol>
+            <li>Make free GitHub and Cloudflare accounts</li>
+            <li>Let the AI add the hosting settings</li>
+            <li>Put the project on GitHub with GitHub Desktop</li>
+            <li>Host it on Cloudflare</li>
+            <li>Buy and connect your own domain (optional)</li>
+            <li>Get email at your domain &amp; help Google find it</li>
+          </ol>
+          <span class="ai">✨ Prepare my site for Cloudflare</span>
+        </div>
+        <div class="vc-guide">
+          <h3><span class="e" aria-hidden="true">📱</span>An iPhone app</h3>
+          <p>From running on your own phone to live on the App Store.</p>
+          <ol>
+            <li>Run it on your own iPhone (free)</li>
+            <li>Join the Apple Developer Program</li>
+            <li>Let the AI get the project ready</li>
+            <li>Archive and upload a build from Xcode</li>
+            <li>Test it with TestFlight</li>
+            <li>Fill in the store page and submit for review</li>
+          </ol>
+          <span class="ai">✨ Prepare my iPhone app for the App Store</span>
+        </div>
+        <div class="vc-guide">
+          <h3><span class="e" aria-hidden="true">🖥️</span>Desktop software</h3>
+          <p>Mac and Windows downloads with automatic updates for your users.</p>
+          <ol>
+            <li>Set up GitHub and choose one repository or two</li>
+            <li>Save your work with GitHub Desktop</li>
+            <li>Let the AI add installers and the updater</li>
+            <li>Build the Mac &amp; Windows installers</li>
+            <li>Publish a release on GitHub</li>
+            <li>Check the update really works</li>
+          </ol>
+          <span class="ai">✨ Set up installers and auto-updates</span>
+        </div>
+      </div>
+      <p class="vc-guide-foot reveal">Steps with a <strong>✨ button</strong> hand the project-side work to the AI. Your progress is remembered for each project. And VibeCoder <strong>never publishes or pushes anything for you</strong> — you stay in control of every step.</p>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURES ===================== -->
+  <section id="features" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Features</span>
+        <h2 class="section-title">A full AI coding workspace.</h2>
+      </div>
+      <div class="feat-grid a-grid">
+        <div class="feat-card reveal">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 7V4M9 12h.01M15 12h.01M9.5 15.5h5"/></svg></div>
+          <h3>A real AI coding agent</h3>
+          <p>Describe what you want. The agent reads your project, writes and edits files, runs commands — then checks its own work and fixes what broke.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>You stay in control</h3>
+          <p>Every AI change shows up for review with <strong>Keep</strong> or <strong>Undo</strong>. Risky commands always ask first, with a red “Review carefully” card.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div>
+          <h3>Open-source models, built in</h3>
+          <p>A built-in AI engine runs the open-source model you pick — Qwen, Llama, DeepSeek, Gemma and more — on your computer. Nothing else to install. Downloads show progress, speed and time left. Already use Ollama? VibeCoder can use it.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+          <h3>▶ Run with live preview</h3>
+          <p>One click runs your project. Websites and web apps open in a live preview inside VibeCoder that refreshes as the AI works.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></div>
+          <h3>A proper code editor</h3>
+          <p>Tabs, syntax highlighting, AI <strong>Tab autocomplete</strong>, <strong>⌘K / Ctrl+K</strong> inline edit, a <strong>⌘P</strong> command palette and project-wide search.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></div>
+          <h3>Built-in terminal</h3>
+          <p>A real terminal right next to your code, plus a Problems panel — click <strong>Fix with AI</strong> on any error.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></div>
+          <h3>Step-by-step Publish guides</h3>
+          <p>Websites, iPhone apps and desktop software — exact clicks for every service, steps you tick off, and ✨ buttons that hand the coding part to the AI.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+          <h3>Web search</h3>
+          <p>The AI can look up docs and error messages — free with DuckDuckGo, or Ollama web search with your own key.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9h-1.3A7 7 0 1 0 4 15.3"/><path d="M12 13v8M9 18l3 3 3-3"/></svg></div>
+          <h3>Optional cloud models</h3>
+          <p>Need more power for a big job? Add your own Ollama API key to use Ollama Cloud models. Entirely up to you.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <h3>Private</h3>
+          <p>No account, no tracking. Your code and chats stay on your computer.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+          <h3>Made for beginners</h3>
+          <p>Plain-language messages, a setup wizard, templates that run on the first click and guides that explain every step.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></div>
+          <h3>Automatic updates</h3>
+          <p>VibeCoder tells you when a new version is out and updates itself with one click.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section id="how" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2 class="section-title">Up and running in three steps.</h2>
+      </div>
+      <div class="steps a-steps">
+        <div class="step reveal">
+          <div class="step-num">1</div>
+          <h3>Install VibeCoder</h3>
+          <p>Download it for Mac or Windows and open it like any other app.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">2</div>
+          <h3>Download a free AI model</h3>
+          <p>Pick any open-source model you like and it downloads once (most are 2–8 GB). After that it runs on your computer — free, forever.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">3</div>
+          <h3>Pick a template and describe it</h3>
+          <p>Tell the AI what you want, press ▶ Run to see it — then follow the Publish guide to launch it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INSTALL HELP ===================== -->
+  <section id="install" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head reveal" style="margin-bottom:28px;">
+        <span class="eyebrow">Installing</span>
+        <h2 class="section-title">Installing takes about 30 seconds.</h2>
+      </div>
+      <div class="dl-inst reveal" id="firstrun">
+        <div class="inst-tabs" role="tablist" aria-label="Choose your computer">
+          <button type="button" role="tab" data-os-tab="mac" aria-selected="true">Mac</button>
+          <button type="button" role="tab" data-os-tab="win" aria-selected="false">Windows</button>
+        </div>
+
+        <!-- ===== macOS ===== -->
+        <div class="inst-grid" data-os="mac">
+          <div class="inst-step">
+            <div class="inst-num">1</div>
+            <div class="inst-shot">
+              <svg viewBox="0 0 420 250" role="img" aria-label="Browser toolbar — click the download icon at the top-right, then open VibeCoder-mac.dmg">
+                <rect x="0" y="0" width="420" height="250" rx="12" fill="#eceef1"/>
+                <path d="M12 0 h396 a12 12 0 0 1 12 12 v40 h-420 v-40 a12 12 0 0 1 12 -12z" fill="#ffffff"/>
+                <line x1="0" y1="52" x2="420" y2="52" stroke="#dadce0" stroke-width="1"/>
+                <rect x="18" y="15" width="250" height="22" rx="11" fill="#f1f3f4"/>
+                <circle cx="33" cy="26" r="4.5" fill="none" stroke="#9aa0a6" stroke-width="1.4"/>
+                <rect x="46" y="23" width="150" height="6" rx="3" fill="#dadce0"/>
+                <circle cx="330" cy="26" r="8" fill="none" stroke="#5f6368" stroke-width="1.4"/>
+                <line x1="378" y1="16" x2="378" y2="36" stroke="#dadce0" stroke-width="1.4"/>
+                <circle cx="398" cy="26" r="15" fill="#e8f0fe"/>
+                <path d="M398 18 v10 M393 24 l5 5 5 -5 M391 34 h14" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <ellipse class="hl" cx="398" cy="26" rx="19" ry="18"/>
+                <rect x="180" y="66" width="226" height="164" rx="12" fill="#000" opacity="0.06"/>
+                <rect x="178" y="64" width="226" height="164" rx="12" fill="#ffffff" stroke="#e8eaed" stroke-width="1"/>
+                <text x="196" y="92" font-size="13" font-weight="700" fill="#202124" font-family="-apple-system,Segoe UI,system-ui,sans-serif">Recent download history</text>
+                <path d="M386 86 l9 9 M395 86 l-9 9" stroke="#5f6368" stroke-width="1.5" stroke-linecap="round"/>
+                <image href="/vibecoder/icon.png" x="194" y="106" width="34" height="34"/>
+                <text textLength="176" lengthAdjust="spacingAndGlyphs" x="234" y="122" font-size="11" font-weight="700" fill="#202124" font-family="-apple-system,Segoe UI,system-ui,sans-serif">VibeCoder-mac.dmg</text>
+                <text x="234" y="138" font-size="11" fill="#5f6368" font-family="-apple-system,Segoe UI,system-ui,sans-serif">just now</text>
+                <text x="196" y="210" font-size="12.5" fill="#202124" font-family="-apple-system,Segoe UI,system-ui,sans-serif">Full download history</text>
+              </svg>
+            </div>
+            <p class="inst-cap">Open <strong>VibeCoder-mac.dmg</strong> from your Downloads</p>
+          </div>
+          <div class="inst-step">
+            <div class="inst-num">2</div>
+            <div class="inst-shot">
+              <svg viewBox="0 0 360 220" role="img" aria-label="Installer window — drag the VibeCoder icon onto the Applications folder">
+                <rect x="18" y="12" width="324" height="196" rx="14" fill="#f3f1ee" stroke="#d8d5d1" stroke-width="1"/>
+                <path d="M18 26 a14 14 0 0 1 14 -14 h296 a14 14 0 0 1 14 14 v6 h-324z" fill="#e7e4e0"/>
+                <circle cx="40" cy="26" r="5.5" fill="#ff5f57"/>
+                <circle cx="58" cy="26" r="5.5" fill="#febc2e"/>
+                <circle cx="76" cy="26" r="5.5" fill="#28c840"/>
+                <image href="/vibecoder/icon.png" x="60" y="66" width="72" height="72"/>
+                <text x="96" y="152" font-size="12.5" font-weight="600" text-anchor="middle" fill="#2b2b2b" font-family="-apple-system,system-ui,sans-serif">VibeCoder</text>
+                <path d="M150 102 h50 M193 93 l11 9 -11 9" fill="none" stroke="#9aa0a6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M232 84 h20 l7 8 h35 a5 5 0 0 1 5 5 v3 h-72z" fill="#5a9bd8"/>
+                <rect x="228" y="94" width="72" height="44" rx="6" fill="#7cb2e8"/>
+                <text x="264" y="152" font-size="12.5" font-weight="600" text-anchor="middle" fill="#2b2b2b" font-family="-apple-system,system-ui,sans-serif">Applications</text>
+              </svg>
+            </div>
+            <p class="inst-cap">Drag <strong>SemantiNote VibeCoder</strong> into your Applications folder</p>
+          </div>
+          <div class="inst-step">
+            <div class="inst-num">3</div>
+            <div class="inst-shot">
+              <svg viewBox="0 0 360 196" role="img" aria-label="macOS asks to confirm opening SemantiNote VibeCoder — click Open">
+                <rect class="dlg-bg" x="0" y="0" width="360" height="196" rx="10"/>
+                <rect class="dlg-card" x="24" y="12" width="312" height="172" rx="8"/>
+                <image href="/vibecoder/icon.png" x="160" y="18" width="40" height="40"/>
+                <text class="dlg-title" x="180" y="78" font-size="12" text-anchor="middle">“SemantiNote VibeCoder” is an app downloaded</text>
+                <text class="dlg-title" x="180" y="94" font-size="12" text-anchor="middle">from the Internet. Open it?</text>
+                <rect class="dlg-card" x="56" y="140" width="112" height="28" rx="6" stroke="#c8c8cc" stroke-width="1"/>
+                <text class="dlg-text" x="112" y="158" font-size="12" text-anchor="middle">Cancel</text>
+                <rect class="dlg-btn-blue" x="192" y="140" width="112" height="28" rx="6"/>
+                <text class="dlg-btn-txt-w" x="248" y="158" font-size="12" font-weight="600" text-anchor="middle">Open</text>
+                <rect class="hl" x="187" y="135" width="122" height="38" rx="9"/>
+              </svg>
+            </div>
+            <p class="inst-cap">Open <strong>SemantiNote VibeCoder</strong> from Applications — if macOS asks, click <strong>Open</strong></p>
+          </div>
+        </div>
+
+        <!-- ===== Windows ===== -->
+        <div class="inst-grid" data-os="win" hidden>
+          <div class="inst-step">
+            <div class="inst-num">1</div>
+            <div class="inst-shot">
+              <svg viewBox="0 0 420 250" role="img" aria-label="Browser toolbar — click the download icon at the top-right, then open VibeCoder-win.exe">
+                <rect x="0" y="0" width="420" height="250" rx="12" fill="#eceef1"/>
+                <path d="M12 0 h396 a12 12 0 0 1 12 12 v40 h-420 v-40 a12 12 0 0 1 12 -12z" fill="#ffffff"/>
+                <line x1="0" y1="52" x2="420" y2="52" stroke="#dadce0" stroke-width="1"/>
+                <rect x="18" y="15" width="250" height="22" rx="11" fill="#f1f3f4"/>
+                <circle cx="33" cy="26" r="4.5" fill="none" stroke="#9aa0a6" stroke-width="1.4"/>
+                <rect x="46" y="23" width="150" height="6" rx="3" fill="#dadce0"/>
+                <circle cx="330" cy="26" r="8" fill="none" stroke="#5f6368" stroke-width="1.4"/>
+                <line x1="378" y1="16" x2="378" y2="36" stroke="#dadce0" stroke-width="1.4"/>
+                <circle cx="398" cy="26" r="15" fill="#e8f0fe"/>
+                <path d="M398 18 v10 M393 24 l5 5 5 -5 M391 34 h14" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <ellipse class="hl" cx="398" cy="26" rx="19" ry="18"/>
+                <rect x="180" y="66" width="226" height="164" rx="12" fill="#000" opacity="0.06"/>
+                <rect x="178" y="64" width="226" height="164" rx="12" fill="#ffffff" stroke="#e8eaed" stroke-width="1"/>
+                <text x="196" y="92" font-size="13" font-weight="700" fill="#202124" font-family="Segoe UI,system-ui,sans-serif">Recent download history</text>
+                <path d="M386 86 l9 9 M395 86 l-9 9" stroke="#5f6368" stroke-width="1.5" stroke-linecap="round"/>
+                <image href="/vibecoder/icon.png" x="194" y="106" width="34" height="34"/>
+                <text textLength="176" lengthAdjust="spacingAndGlyphs" x="234" y="122" font-size="11" font-weight="700" fill="#202124" font-family="Segoe UI,system-ui,sans-serif">VibeCoder-win.exe</text>
+                <text x="234" y="138" font-size="11" fill="#5f6368" font-family="Segoe UI,system-ui,sans-serif">just now</text>
+                <text x="196" y="210" font-size="12.5" fill="#202124" font-family="Segoe UI,system-ui,sans-serif">Full download history</text>
+              </svg>
+            </div>
+            <p class="inst-cap">Open <strong>VibeCoder-win.exe</strong> from your Downloads</p>
+          </div>
+          <div class="inst-step">
+            <div class="inst-num">2</div>
+            <div class="inst-shot">
+              <svg viewBox="0 0 360 210" role="img" aria-label="Windows SmartScreen dialog — click the small More info link">
+                <rect class="dlg-bg" x="0" y="0" width="360" height="210" rx="10"/>
+                <rect class="dlg-card" x="24" y="16" width="312" height="176" rx="8"/>
+                <text class="dlg-title" x="46" y="56" font-size="16.5">Windows protected your PC</text>
+                <text class="dlg-text" x="46" y="86" font-size="12">Microsoft Defender SmartScreen</text>
+                <text class="dlg-text" x="46" y="104" font-size="12">prevented an unrecognized app from</text>
+                <text class="dlg-text" x="46" y="122" font-size="12">starting. Running this app might put</text>
+                <text class="dlg-text" x="46" y="140" font-size="12">your PC at risk.</text>
+                <text class="dlg-link" x="46" y="174" font-size="13" font-weight="600">More info</text>
+                <ellipse class="hl" cx="80" cy="169" rx="46" ry="14"/>
+                <path class="hl-arrow" d="M170 166 Q142 152 134 167"/><path class="hl-arrow" d="M134 167 l8 -3 m-8 3 l3 -8"/>
+                <rect class="dlg-btn" x="248" y="158" width="80" height="28" rx="4"/>
+                <text class="dlg-btn-txt" x="288" y="176" font-size="12" text-anchor="middle">Don't run</text>
+              </svg>
+            </div>
+            <p class="inst-cap">If Windows asks, click the small <strong>More info</strong> link</p>
+          </div>
+          <div class="inst-step">
+            <div class="inst-num">3</div>
+            <div class="inst-shot">
+              <svg viewBox="0 0 360 210" role="img" aria-label="Windows SmartScreen dialog with the Run anyway button circled in red">
+                <rect class="dlg-bg" x="0" y="0" width="360" height="210" rx="10"/>
+                <rect class="dlg-card" x="24" y="16" width="312" height="176" rx="8"/>
+                <text class="dlg-title" x="46" y="54" font-size="16">Windows protected your PC</text>
+                <text class="dlg-text" textLength="268" lengthAdjust="spacingAndGlyphs" x="46" y="88" font-size="12">App:  VibeCoder-win.exe</text>
+                <rect class="dlg-btn-blue" x="112" y="150" width="112" height="32" rx="5"/>
+                <text class="dlg-btn-txt-w" x="168" y="171" font-size="13" font-weight="600" text-anchor="middle">Run anyway</text>
+                <rect class="dlg-btn" x="236" y="150" width="88" height="32" rx="5"/>
+                <text class="dlg-btn-txt" x="280" y="171" font-size="12" text-anchor="middle">Don't run</text>
+                <rect class="hl" x="107" y="145" width="122" height="42" rx="8"/>
+                <path class="hl-arrow" d="M168 204 V190"/><path class="hl-arrow" d="M168 190 l-4 7 m4 -7 l4 7"/>
+              </svg>
+            </div>
+            <p class="inst-cap">Then click <strong>Run anyway</strong></p>
+          </div>
+        </div>
+
+        <p class="inst-safe" data-os-note="mac">The first time you open VibeCoder, the setup wizard helps you pick an open-source AI model and downloads it to your Mac. After that, the AI runs on your Mac.</p>
+        <p class="inst-safe" data-os-note="win" hidden>Because the app is new, Windows may ask once before the first run — that’s normal. Then the setup wizard helps you pick an open-source AI model; it downloads to your PC and runs there.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== REQUIREMENTS ===================== -->
+  <section id="requirements" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Requirements</span>
+        <h2 class="section-title">What you’ll need.</h2>
+      </div>
+      <div class="a-req reveal">
+        <div class="dl-req">
+          <h3>Computer</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mac with Apple Silicon (M1 or newer), macOS 12 or later</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Windows 10 or 11, 64-bit</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>8 GB RAM minimum, 16 GB recommended — the AI is faster with more memory</li>
+          </ul>
+        </div>
+        <div class="dl-req">
+          <h3>Space &amp; extras</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>About 2 GB free disk space for the app</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Plus 2–8 GB for each AI model you choose</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Some templates need extra free tools (for example Node.js, or Xcode for native iPhone apps) — VibeCoder tells you what’s missing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section id="faq" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="section-title">Questions, answered.</h2>
+      </div>
+      <div class="faq reveal">
+        <details class="faq-item">
+          <summary>Is VibeCoder really free?</summary>
+          <p>Yes — VibeCoder is <strong>free</strong>, with no account and no card. The AI runs on your own computer using open-source models, so there are no per-token charges and no monthly AI credits to run out.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How can AI coding be free with no token costs?</summary>
+          <p>Cloud AI coding tools send every request to a paid model and charge for the tokens it reads and writes. VibeCoder instead runs <strong>open-source large language models</strong> of your choice on your own computer with a built-in AI engine. Your computer does the work, so there’s nothing to bill.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are local open-source models as good as the big cloud models?</summary>
+          <p>Not always — and we’d rather be honest about it. Small local models are slower and can struggle with very large or complicated projects. That’s why VibeCoder works in small, checked steps and lets you review every change. If you want a bigger model for a tough job, add your own Ollama API key to use Ollama Cloud models.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need to know how to code?</summary>
+          <p>No. Start from a template, describe what you want in plain words, and press ▶ Run to see it. The Publish guides explain every click. Knowing a little code helps you review the AI’s changes, but you can learn as you go.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I publish what I build?</summary>
+          <p>Yes. The <strong>Publish</strong> page has step-by-step guides to put a website online with its own domain, ship an iPhone app through TestFlight to the App Store, and release desktop software with downloads and automatic updates. VibeCoder never publishes or pushes anything for you — you stay in control of every step.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need Ollama?</summary>
+          <p>No. VibeCoder has a <strong>built-in AI engine</strong>, so there’s nothing else to install. If you already use Ollama, VibeCoder can use it and your models.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is it safe to let the AI change my files?</summary>
+          <p>Every change the AI makes is shown for review with <strong>Keep</strong> or <strong>Undo</strong>, and risky commands always ask you first. Still, the AI <strong>can edit files and run commands in your project</strong>, and AI output can be wrong — keep backups of anything important and check the changes.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does it work on Intel Macs?</summary>
+          <p>Not at the moment — the Mac version needs Apple Silicon (M1 or newer). Local AI models run much faster on Apple Silicon.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my code private?</summary>
+          <p>Yes. There’s no account and no tracking, and your code and chats <strong>stay on your computer</strong>. VibeCoder only goes online when you use something that needs it — like downloading a model, web search, or cloud models. See the <a class="legal-link" href="/vibecoder/privacy">privacy policy</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FINAL CTA ===================== -->
+  <section style="padding-top:0;">
+    <div class="wrap cta-final">
+      <h2 class="reveal">Vibe code without the token bill.</h2>
+      <p class="lead reveal">Free for Mac and Windows. No account, no card, no tokens to pay for.</p>
+      <div class="hero-cta reveal" style="justify-content:center;">
+        <a href="#download" class="btn btn-primary btn-lg" data-track="vibecoder_cta_final">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>
+          Download VibeCoder free
+        </a>
+      </div>
+      <p class="legal-foot-links" style="margin-top:28px;"><a href="/vibecoder/privacy">VibeCoder Privacy Policy</a> · <a href="/vibecoder/terms">VibeCoder Terms of Use</a> · <a href="mailto:semantinotesupport@gmail.com?subject=VibeCoder">Contact</a></p>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="brand"><img src="/assets/img/logo.svg" alt="" style="width:30px;height:30px;" />SemantiNote</div>
+        <p class="footer-tag">VibeCoder is a SemantiNote app. A free AI coding app for Mac &amp; Windows, powered by open-source AI on your own computer — no token costs.</p>
+        <div class="footer-social">
+          <a href="https://www.youtube.com/@SemantiNote" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="https://x.com/SemantiNotes" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="https://www.instagram.com/semantinote/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+          <a href="https://www.tiktok.com/@semantinote" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>VibeCoder</h4>
+          <a href="#download">Download</a>
+          <a href="#templates">Templates</a>
+          <a href="#publish">Publish guides</a>
+          <a href="#features">Features</a>
+          <a href="#requirements">Requirements</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>SemantiNote</h4>
+          <a href="/">Home</a>
+          <a href="/features">All features</a>
+          <a href="/about">About SemantiNote</a>
+          <a href="/download">Download SemantiNote</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="/vibecoder/privacy">VibeCoder Privacy</a>
+          <a href="/vibecoder/terms">VibeCoder Terms</a>
+          <a href="/privacy">Website Privacy</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 SemantiNote. VibeCoder is a SemantiNote app.</span>
+      <span>AI output can be wrong. Review changes before you keep them.</span>
+    </div>
+  </footer>
+
+  <!-- ===================== STICKY MOBILE CTA ===================== -->
+  <div class="mobile-cta">
+    <div class="mobile-cta-text">
+      <strong>VibeCoder — Free</strong>
+      <span>Mac &amp; Windows · no token costs</span>
+    </div>
+    <a href="#download" class="btn btn-primary" data-track="vibecoder_cta_mobile_bar">Download</a>
+  </div>
+
+  <script src="/assets/js/main.js?v=20261129a"></script>
+  <script>
+    // VibeCoder download page behaviour (mirrors /download):
+    // - show the install steps for the visitor's OS (tabs let them switch)
+    // - after a download click: "Download started ✓" on the button, reveal the
+    //   thanks panel, and switch the steps to the OS they downloaded for.
+    (function () {
+      var MAC_URL = "https://github.com/MachineDragon/vibecoder-releases/releases/latest/download/VibeCoder-mac.dmg";
+      var WIN_URL = "https://github.com/MachineDragon/vibecoder-releases/releases/latest/download/VibeCoder-win.exe";
+      var started = document.getElementById("dlStarted");
+      var manual = document.getElementById("dlManual");
+      var grids = document.querySelectorAll("#firstrun .inst-grid");
+      var tabs = document.querySelectorAll("#firstrun [data-os-tab]");
+
+      function showOnly(os) {
+        grids.forEach(function (g) { g.hidden = (g.getAttribute("data-os") !== os); });
+        document.querySelectorAll("#firstrun [data-os-note]").forEach(function (n) { n.hidden = (n.getAttribute("data-os-note") !== os); });
+        tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-os-tab") === os ? "true" : "false"); });
+      }
+      tabs.forEach(function (t) { t.addEventListener("click", function () { showOnly(t.getAttribute("data-os-tab")); }); });
+
+      var ua = navigator.userAgent || "";
+      var isWin = /Win/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "") || /Windows/i.test(ua);
+      showOnly(isWin ? "win" : "mac");
+      if (manual) { manual.setAttribute("href", isWin ? WIN_URL : MAC_URL); }
+
+      document.querySelectorAll('a[href*="VibeCoder-mac"], a[href*="VibeCoder-win"]').forEach(function (a) {
+        if (a.id === "dlManual") { return; }
+        a.addEventListener("click", function () {
+          var href = a.getAttribute("href") || "";
+          var win = /\.exe(\?|#|$)/i.test(href);
+          try { if (window.clarity) { window.clarity("upgrade", "vibecoder_download"); } } catch (e) {}
+          if (manual) { manual.setAttribute("href", href); }
+          showOnly(win ? "win" : "mac");
+          if (started) { started.hidden = false; }
+          if (a.dataset.dlBusy) { return; }
+          a.dataset.dlBusy = "1";
+          var original = a.innerHTML;
+          a.innerHTML = "Download started ✓";
+          a.style.pointerEvents = "none";
+          a.style.opacity = "0.85";
+          setTimeout(function () {
+            a.innerHTML = original;
+            a.style.pointerEvents = "";
+            a.style.opacity = "";
+            delete a.dataset.dlBusy;
+          }, 5000);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

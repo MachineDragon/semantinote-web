@@ -129,6 +129,7 @@
             <a href="/aicelebrity/" class="nav-drop-item"><img src="/aicelebrity/icon.png" alt="" width="36" height="36" /><span><strong>AI Celebrity</strong><small>Chat &amp; talk with AI celebrity characters on iPhone</small></span></a>
             <a href="/stock-analyzer/" class="nav-drop-item"><img src="/stock-analyzer/icon.png" alt="" width="36" height="36" /><span><strong>SemantiNote Stock Analyzer</strong><small>AI stock research for Mac &amp; Windows</small></span></a>
             <a href="/agents-studio/" class="nav-drop-item"><img src="/agents-studio/icon.png" alt="" width="36" height="36" /><span><strong>SemantiNote Agents Studio</strong><small>Build AI agents &amp; teams on Mac &amp; Windows</small></span></a>
+            <a href="/vibecoder/" class="nav-drop-item"><img src="/vibecoder/icon.png" alt="" width="36" height="36" /><span><strong>SemantiNote VibeCoder</strong><small>Free AI coding app — no token costs</small></span></a>
           </div>
         </div>
       </nav>
@@ -168,6 +169,7 @@
               <optgroup label="Other apps">
                 <option value="Stock Analyzer">SemantiNote Stock Analyzer (Mac &amp; Windows)</option>
                 <option value="Agents Studio">SemantiNote Agents Studio (Mac &amp; Windows)</option>
+                <option value="VibeCoder">SemantiNote VibeCoder (Mac &amp; Windows)</option>
                 <option value="Demyr">Demyr (iPhone)</option>
                 <option value="AI Celebrity">AI Celebrity (iPhone)</option>
               </optgroup>
@@ -284,7 +286,7 @@
       try {
         var want = (new URLSearchParams(location.search).get("product") || "").toLowerCase();
         var map = { mac: "SemantiNote — Mac", windows: "SemantiNote — Windows", ios: "SemantiNote — iPhone/iPad", iphone: "SemantiNote — iPhone/iPad",
-          "stock-analyzer": "Stock Analyzer", "agents-studio": "Agents Studio", demyr: "Demyr", aicelebrity: "AI Celebrity", consulting: "AI consulting",
+          "stock-analyzer": "Stock Analyzer", "agents-studio": "Agents Studio", vibecoder: "VibeCoder", demyr: "Demyr", aicelebrity: "AI Celebrity", consulting: "AI consulting",
           website: "Website for my business", agents: "AI agents for my business" };
         var topicFor = { consulting: "AI consulting for my business", website: "Build a website for my business", agents: "Create AI agents for my business" };
         if (map[want]) { product.value = map[want]; }
