@@ -733,3 +733,20 @@ section { padding: clamp(80px, 11vw, 150px) 0; }
 /* App Store download button on the iPhone apps' pages (Demyr, AI Celebrity) */
 .app-store-cta { margin: 18px 0 6px; }
 .app-store-cta .btn { display: inline-flex; align-items: center; }
+
+/* ---------- Reviews (homepage "From early users") ---------- */
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; align-items: start; }
+.review-card { margin: 0; background: var(--card); border-radius: 24px; padding: 30px 30px 28px; display: flex; flex-direction: column; gap: 22px; }
+.review-who { display: flex; flex-direction: column; gap: 6px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: 0.04em; }
+.review-name { font-size: 15px; color: var(--text); }
+.review-since { font-size: 12px; color: var(--dim); line-height: 1.5; }
+.review-role { color: var(--dim); font-size: 12px; margin-left: 6px; }
+.review-role::before { content: "·"; margin-right: 8px; }
+.review-quote { margin: 0; font-size: 21px; line-height: 1.4; font-weight: 500; letter-spacing: -0.01em; color: var(--text); text-indent: -0.4em; }
+.review-quote strong { font-weight: 700; }
+.review-stars { display: flex; gap: 4px; }
+.review-stars svg { width: 24px; height: 24px; fill: #f0c03e; }
+@media (max-width: 760px) {
+  .review-card { padding: 24px 22px 22px; border-radius: 20px; }
+  .review-quote { font-size: 18.5px; }
+}
